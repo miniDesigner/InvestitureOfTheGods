@@ -4,17 +4,18 @@
  * 说明：
  * - 所有可调参数集中于此，业务代码不散落魔法数字。
  * - 标注 STAGE_C_TODO 的字段留到 Stage C 微信接入时填写。
- * - 适龄等级默认 8+，改 AGE_RATING 一行即可切换 8+/12+/16+ 官方图标。
+ * - 适龄等级定稿 12+，改 AGE_RATING 一行即可切换 8+/12+/16+ 官方图标。
+ * - 中文正式名「封神世界」：备案/软著/版署三套材料须逐字一致，勿在此处之外另起名。
  */
 
 const GameConfig = {
   // ===== 基础信息 =====
-  GAME_NAME: '封神·挂机',
+  GAME_NAME: '封神世界',
   GAME_VERSION: '0.1.0',
 
   // ===== B-1 合规配置 =====
   // 适龄等级：'8+' | '12+' | '16+'，对应 assets/icons/cadpa_*.png
-  AGE_RATING: '8+',
+  AGE_RATING: '12+',
   AGE_ICON_MAP: {
     '8+': 'assets/icons/cadpa_8_plus.png',
     '12+': 'assets/icons/cadpa_12_plus.png',

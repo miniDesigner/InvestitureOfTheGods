@@ -21,7 +21,7 @@ test('适龄图标路径随等级切换', function () {
   assert.match(GameConfig.getAgeIconPath(), /cadpa_8_plus\.png/);
   GameConfig.AGE_RATING = '16+';
   assert.match(GameConfig.getAgeIconPath(), /cadpa_16_plus\.png/);
-  GameConfig.AGE_RATING = '8+'; // 复位
+  GameConfig.AGE_RATING = '12+'; // 复位到定稿默认值
 });
 
 // ===== 职业 =====

@@ -7,6 +7,8 @@
  * - 设计基准 750×1334（竖屏），运行时按实际画布等比缩放。
  */
 
+const GameConfig = require('../config/GameConfig');
+
 const DESIGN_W = 750;
 const DESIGN_H = 1334;
 
@@ -62,7 +64,7 @@ class RenderSystem {
     c.fillStyle = '#e8c87a';
     c.font = 'bold 52px sans-serif';
     c.textAlign = 'center';
-    c.fillText('封 神 · 挂 机', DESIGN_W / 2, 300);
+    c.fillText(GameConfig.GAME_NAME.split('').join(' '), DESIGN_W / 2, 300);
 
     c.fillStyle = '#9aa0b8';
     c.font = '26px sans-serif';
@@ -87,12 +89,12 @@ class RenderSystem {
       c.strokeRect(DESIGN_W / 2 - 90, 760, 180, 220);
       c.fillStyle = '#e8c87a';
       c.font = '22px sans-serif';
-      c.fillText(launch.ageRating || '8+', DESIGN_W / 2, 890);
+      c.fillText(launch.ageRating || '12+', DESIGN_W / 2, 890);
     }
 
     c.fillStyle = '#6b7085';
     c.font = '20px sans-serif';
-    c.fillText('适龄提示 · ' + (launch.ageRating || '8+'), DESIGN_W / 2, 1040);
+    c.fillText('适龄提示 · ' + (launch.ageRating || '12+'), DESIGN_W / 2, 1040);
     c.fillText('点击进入 · 请合理安排游戏时间', DESIGN_W / 2, 1080);
     this._end();
   }
