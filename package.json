@@ -1,0 +1,10 @@
+{
+  "name": "investiture-of-the-gods",
+  "version": "0.1.0",
+  "description": "封神题材重度 MMO 挂机微信小游戏 - 项目架构骨架（Stage B）",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/test-*.js"
+  }
+}

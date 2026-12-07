@@ -1,0 +1,10 @@
+{
+  "deviceOrientation": "portrait",
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "subpackages": [],
+  "openDataContext": "",
+  "workers": ""
+}

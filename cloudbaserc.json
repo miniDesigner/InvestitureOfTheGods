@@ -1,0 +1,14 @@
+{
+  "envId": "",
+  "functionRoot": "cloudfunctions/",
+  "functions": [
+    { "name": "login" },
+    { "name": "getProfile" },
+    { "name": "putProfile" },
+    { "name": "settle" },
+    { "name": "initCollections" }
+  ],
+  "project": {
+    "name": "investiture-of-the-gods"
+  }
+}
