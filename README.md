@@ -14,7 +14,7 @@
 - `config/` 配置
 - `assets/` 素材
 - `docs/` 文档
-  - `docs/designs/` 设计文档迭代版本（v0.1~v0.6）
+  - `docs/designs/` 设计文档（当前版 v0.6）；`docs/designs/archive/` 历史版本（v0.1~v0.5）
   - `docs/架构说明.md` 架构与合规预埋说明
   - `docs/申报/` 申报材料
 - `.workbuddy/` 项目工作数据与记忆（随 git 同步）
