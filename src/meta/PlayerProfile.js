@@ -36,11 +36,35 @@ function createDefaultProfile(uid) {
       level: 1,
       exp: 0,
       profession: 'blade',
-      map: 'map_01',
-      power: 0
+      map: 'map_01',          // 当前挂机地图
+      maxUnlockedMap: 'map_01', // 已解锁最高地图（战力门槛突破后推进）
+      power: 0                // 战力（基础属性 + 装备，由 GrowthSystem 重算）
     },
+    // 核心循环：金币产出端 + 装备栏（养成）
+    wallet: { gold: 0 },
+    equipped: { weapon: null, armor: null, charm: null },
+    inventory: [],             // 背包（掉落装备暂存，容量上限见 GrowthSystem）
+    stats: { totalKills: 0, totalExp: 0, totalGold: 0 }, // 循环验证指标
     updatedAt: Date.now()
   };
+}
+
+/**
+ * 归一化旧存档：缺字段自动补默认值，保证向后兼容（v0.1 骨架档 → v0.2 循环档）。
+ * @param {object} profile 可能缺字段的存档
+ * @returns {object} 补齐后的存档（原地修改并返回）
+ */
+function normalizeProfile(profile) {
+  const def = createDefaultProfile(profile && profile.uid);
+  if (!profile || typeof profile !== 'object') return def;
+  profile.version = def.version;
+  profile.userInfo = Object.assign({}, def.userInfo, profile.userInfo || {});
+  profile.progress = Object.assign({}, def.progress, profile.progress || {});
+  profile.wallet = Object.assign({}, def.wallet, profile.wallet || {});
+  profile.equipped = Object.assign({}, def.equipped, profile.equipped || {});
+  profile.inventory = Array.isArray(profile.inventory) ? profile.inventory : [];
+  profile.stats = Object.assign({}, def.stats, profile.stats || {});
+  return profile;
 }
 
 /**
@@ -65,4 +89,4 @@ function applyWxUserInfo(profile, wxUserInfo) {
   return profile;
 }
 
-module.exports = { USER_INFO_WHITELIST, createDefaultProfile, applyWxUserInfo };
+module.exports = { USER_INFO_WHITELIST, createDefaultProfile, normalizeProfile, applyWxUserInfo };

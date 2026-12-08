@@ -15,8 +15,11 @@ const canvas = (typeof wx !== 'undefined' && wx.createCanvas) ? wx.createCanvas(
 if (canvas) {
   const game = new Game(canvas);
 
-  wx.onTouchStart(function () {
-    game.handleTouch();
+  // 传入触摸坐标以命中挂机/挑战/策略按钮；首屏点击仍由 Game 内部按状态处理
+  wx.onTouchStart(function (e) {
+    const touch = e && e.touches && e.touches[0];
+    if (touch) game.handleTouch(touch.clientX, touch.clientY);
+    else game.handleTouch();
   });
 
   game.start();

@@ -38,7 +38,17 @@ class AccountManager {
   _load() {
     let raw = null;
     try { raw = this.storage.getStorageSync(STORAGE_KEY); } catch (e) { raw = null; }
-    if (raw && raw.uid) return raw;
+    if (raw && raw.uid) {
+      // 旧存档缺核心循环字段（wallet/equipped/inventory）时自动补齐 profile
+      // normalizeProfile 原地修改并返回同一对象，无需替换引用
+      if (raw.profile) {
+        PlayerProfile.normalizeProfile(raw.profile);
+      } else {
+        raw.profile = PlayerProfile.createDefaultProfile(raw.uid);
+      }
+      this._save(raw);
+      return raw;
+    }
     const uid = genGuestUid();
     const acc = { uid: uid, legacyUid: null, profile: PlayerProfile.createDefaultProfile(uid) };
     this._save(acc);
